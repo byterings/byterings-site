@@ -100,7 +100,7 @@ html[data-theme="light"] .bgit-logo-light{display:block}
 
 .nav,.button,.theme-toggle{font-family:var(--font-heading)}h1,h2,h3,h4{font-family:var(--font-heading)}.section-head h2{font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.15;letter-spacing:-.02em}.project-label .status-dot{background:var(--accent)}.button-primary{color:var(--on-primary)}.round-link:hover{color:var(--on-primary)}.footer .logo{width:158px;height:48px}.visually-hidden{font-family:var(--font-body)}.command-list code,.visual-top,.visual-bottom,.mode-index{font-family:var(--font-mono)}
 
-.hero-copy,.hero-aside,.hero-note,.hero-bottom{animation:none!important}.project-visual .visual-result{color:var(--text)}
+.project-visual .visual-result{color:var(--text)}
 .status-dot,.eyebrow-dot{outline:1px solid var(--text);outline-offset:2px}
 :focus-visible{outline-color:var(--link)}
 
@@ -116,7 +116,7 @@ html[data-theme="light"] .bgit-logo-light{display:block}
 .footer-bottom{font-size:12px}
 .command-list code,.desktop-facts span{font-size:12px}
 .visual-sub,.visual-result{font-size:12px}
-.hero #home-title{font-size:clamp(3rem,7vw,5.5rem)}
+
 #home h1{font-size:clamp(3rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.04em}
 .theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .theme-toggle:hover,.menu-toggle:hover{transform:translateY(-1px)}
@@ -146,3 +146,26 @@ html[data-theme="light"] .bgit-logo-light{display:block}
 
 /* Small accent text uses the higher-contrast link token in both themes. */
 .section-kicker,.round-link,.mode-index,.step-no,.empty-mark,.project-links a:hover,.project-links span,.footer-col a:hover{color:var(--link)}
+
+/* Hero brand and orbit details need to read clearly at a glance. */
+:root{--orbit-line:#9E98B2}
+html[data-theme="dark"]{--orbit-line:#756D8F}
+.orbit{border:2px solid var(--orbit-line)}
+.orbit-mark img{width:146px;height:146px;opacity:1}
+.nav .logo{width:204px;height:62px;padding:5px}
+.footer .logo{width:204px;height:62px;padding:5px}
+.hero-note{font:16px/1.5 var(--font-body);gap:14px;color:var(--text)}
+.hero-note .note-index{font-size:12px;color:var(--muted)}
+.hero-bottom{font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.visual-top,.visual-bottom{font-size:12px}
+@media(max-width:800px){.orbit-mark img{width:126px;height:126px}}
+@media(max-width:620px){.nav .logo{width:172px;height:52px}.footer .logo{width:184px;height:56px}.hero-note{font-size:14px}.hero-note .note-index{font-size:11px}.hero-bottom{font-size:12px}.orbit-mark img{width:108px;height:108px}.visual-top,.visual-bottom{font-size:11px}}
+:root{--orbit-line:#817A98}
+html[data-theme="dark"]{--orbit-line:#8B83A8}
+@media(max-width:620px){
+  .hero{min-height:810px}
+  .hero-aside{left:0;right:0;bottom:76px;width:100%;height:290px;margin:0;opacity:1}
+  .orbit-mark{width:250px;height:250px}
+  .orbit-mark img{width:116px;height:116px}
+  .hero-note{left:0;right:0;bottom:-42px;max-width:320px;margin-inline:auto;justify-content:center;text-align:center;font-size:14px;line-height:1.4}
+}
