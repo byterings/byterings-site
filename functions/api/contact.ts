@@ -21,8 +21,14 @@ const json = (body: Record<string, string>, status = 200) => new Response(JSON.s
 });
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY || !env.CONTACT_FROM_EMAIL) {
-    return json({ message: "Contact service is not configured. Please email byterings@gmail.com." }, 503);
+  const missingSettings = [
+    ["TURNSTILE_SECRET_KEY", env.TURNSTILE_SECRET_KEY],
+    ["RESEND_API_KEY", env.RESEND_API_KEY],
+    ["CONTACT_FROM_EMAIL", env.CONTACT_FROM_EMAIL],
+  ].filter(([, value]) => !value?.trim()).map(([key]) => key);
+  if (missingSettings.length) {
+    console.error("Contact service missing Cloudflare Pages Function settings:", missingSettings.join(", "));
+    return json({ message: `Contact service is not configured. Missing Cloudflare Pages Function settings: ${missingSettings.join(", ")}.` }, 503);
   }
   let payload: ContactPayload;
   try { payload = await request.json() as ContactPayload; }
