@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 declare global {
   interface Window {
     turnstile?: {
-      render: (container: HTMLElement, options: { sitekey: string; action: string; callback: (token: string) => void; "expired-callback": () => void; "error-callback": () => void; theme: "light" | "dark" }) => string;
+      render: (container: HTMLElement, options: { sitekey: string; action: string; size: "flexible"; callback: (token: string) => void; "expired-callback": () => void; "error-callback": () => void; theme: "light" | "dark" }) => string;
       reset: (widgetId?: string) => void;
     };
   }
@@ -26,6 +26,7 @@ export function ContactForm() {
       widgetId.current = window.turnstile.render(captchaRef.current, {
         sitekey: siteKey,
         action: "contact",
+        size: "flexible",
         theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
         callback: setToken,
         "expired-callback": () => setToken(""),
