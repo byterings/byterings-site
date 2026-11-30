@@ -178,3 +178,4 @@ html[data-theme="light"] .brand-logo,html[data-theme="light"] .theme-image{conte
 .form-submit:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 .turnstile-slot{width:100%;min-width:0;overflow:hidden}
 .turnstile-slot>div,.turnstile-slot iframe{width:100%!important;max-width:100%!important}
+.turnstile-slot{overflow:visible}
