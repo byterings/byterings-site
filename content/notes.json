@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "why-i-built-bgit",
+    "title": "Why I built bgit: managing multiple Git identities",
+    "description": "A draft about managing multiple Git identities.",
+    "draft": true,
+    "draftContent": "[DRAFT: Describe the problem of managing multiple Git identities, the friction that led to bgit, and what the tool helps with. Edit before publishing.]"
+  }
+]

@@ -1,0 +1,5 @@
+import { ProductCard } from "../../components/ProductCard";
+import { Breadcrumbs, JsonLd, pageMetadata } from "../../lib/seo";
+import { projects } from "../../lib/site";
+export const metadata = pageMetadata("/projects/", "Projects", "Explore ByteRings projects: practical developer tools and open source software, including bgit.");
+export default function ProjectsPage() { return <><section className="page-hero wrap"><div className="section-kicker"><span>01</span>Projects</div><h1>Tools made for useful work.</h1><p>Explore independent developer tools and open source projects from ByteRings.</p></section><section className="wrap page-content"><div className="product-grid">{projects.map((project) => <ProductCard key={project.slug} project={project} />)}</div></section><Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Projects", path: "/projects/" }]} /><JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `https://byterings.com/projects/${p.slug}/` })) }} /></>; }

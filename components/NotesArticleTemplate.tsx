@@ -1,0 +1,4 @@
+import { Breadcrumbs, JsonLd } from "../lib/seo";
+export function NotesArticleTemplate({ note, slug }: { note: { title: string; description: string; content?: string }; slug: string }) {
+  return <><article className="wrap page-content prose"><div className="section-kicker">Note</div><h1>{note.title}</h1><p>{note.description}</p>{note.content && <div>{note.content}</div>}</article><Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Notes", path: "/notes/" }, { name: note.title, path: `/notes/${slug}/` }]} /><JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: note.title, description: note.description, mainEntityOfPage: `https://byterings.com/notes/${slug}/`, publisher: { "@type": "Organization", name: "ByteRings", url: "https://byterings.com/" } }} /></>;
+}
