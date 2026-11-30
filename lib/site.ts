@@ -1,9 +1,11 @@
 export const SITE_URL = "https://byterings.com";
 export const SITE_NAME = "ByteRings";
-// The configured repository remote is under the byterings organization.
-export const GITHUB_ORG_URL = "https://github.com/byterings";
+export const GITHUB_ORG_URL = "https://github.com/byterings-dev";
 export const BGIT_REPO_URL = `${GITHUB_ORG_URL}/bgit`;
-export const EMAIL = "info@byterings.com";
+export const OWNER_NAME = process.env.NEXT_PUBLIC_OWNER_NAME || "Chaitanya Kulkarni";
+export const OWNER_PHONE = process.env.NEXT_PUBLIC_OWNER_PHONE || "9518583056";
+export const OWNER_LOCATION = process.env.NEXT_PUBLIC_OWNER_LOCATION || "Pune";
+export const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "byterings@gmail.com";
 export const BGIT_URL = "https://bgitcli.com";
 
 export const projects = [{

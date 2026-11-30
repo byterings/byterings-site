@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { BGIT_URL, EMAIL, GITHUB_ORG_URL } from "../lib/site";
@@ -12,9 +12,7 @@ function ThemeToggle() {
   return <button className="theme-toggle" type="button" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}><svg viewBox="0 0 24 24" aria-hidden="true">{theme === "dark" ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></> : <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />}</svg></button>;
 }
 function Logo() {
-  const [theme, setTheme] = useState("dark");
-  useEffect(() => { const sync = () => setTheme(document.documentElement.dataset.theme || "dark"); sync(); window.addEventListener("byterings-theme-change", sync); return () => window.removeEventListener("byterings-theme-change", sync); }, []);
-  return <Link className="brand" href="/" aria-label="ByteRings home"><Image src={`/brand/svg/byterings-horizontal-${theme}.svg`} className="logo" alt="ByteRings" width={180} height={55} unoptimized /></Link>;
+  return <Link className="brand" href="/" aria-label="ByteRings home"><Image src="/brand/svg/byterings-horizontal-dark.svg" style={{ "--light-logo": "url('/brand/svg/byterings-horizontal-light.svg')" } as CSSProperties} className="logo brand-logo" alt="ByteRings" width={180} height={55} unoptimized /></Link>;
 }
 export function Header() {
   const [open, setOpen] = useState(false);
