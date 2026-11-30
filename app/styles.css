@@ -152,6 +152,7 @@ html[data-theme="light"] .bgit-logo-light{display:block}
 html[data-theme="dark"]{--orbit-line:#756D8F}
 .orbit{border:2px solid var(--orbit-line)}
 .orbit-mark img{width:146px;height:146px;opacity:1}
+.orbit-mark img{filter:drop-shadow(0 10px 16px color-mix(in srgb,var(--primary) 34%,transparent)) drop-shadow(0 3px 7px color-mix(in srgb,var(--accent) 22%,transparent))}
 .nav .logo{width:204px;height:62px;padding:5px}
 .footer .logo{width:204px;height:62px;padding:5px}
 .hero-note{font:16px/1.5 var(--font-body);gap:14px;color:var(--text)}
