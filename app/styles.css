@@ -179,3 +179,35 @@ html[data-theme="light"] .brand-logo,html[data-theme="light"] .theme-image{conte
 .turnstile-slot{width:100%;min-width:0;overflow:hidden}
 .turnstile-slot>div,.turnstile-slot iframe{width:100%!important;max-width:100%!important}
 .turnstile-slot{overflow:visible}
+
+/* Give the page a soft ambient backdrop and make the sticky nav feel layered. */
+body{
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 34rem at 82% 0%,color-mix(in srgb,var(--primary) 9%,transparent),transparent 76%),
+    radial-gradient(ellipse 48% 30rem at 10% 35%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 78%);
+  background-attachment:fixed;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]) body{
+    background-image:
+      radial-gradient(ellipse 68% 34rem at 82% 0%,color-mix(in srgb,var(--primary) 17%,transparent),transparent 76%),
+      radial-gradient(ellipse 48% 30rem at 10% 35%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 78%);
+  }
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(ellipse 68% 34rem at 82% 0%,color-mix(in srgb,var(--primary) 17%,transparent),transparent 76%),
+    radial-gradient(ellipse 48% 30rem at 10% 35%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 78%);
+}
+.site-header{
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  border-bottom-color:color-mix(in srgb,var(--line) 88%,transparent);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 8px 28px color-mix(in srgb,var(--text) 5%,transparent);
+}
+@media(max-width:620px){
+  .nav-links{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+}
